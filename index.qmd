@@ -8,7 +8,7 @@ This site presents four Quarto notebooks providing **precomputed results**
 as a starting point for discussion focused on different scenarios in each of the breakout rooms.
 The notebooks are rendered as part of the site build; readers do not need to run the analyses.
 
-## Notebooks
+## Breakout rooms
 
 1. [First-time visitor](notebooks/01-first-time.qmd)
 2. [Handed a dataset](notebooks/02-handed-dataset.qmd)
@@ -17,4 +17,4 @@ The notebooks are rendered as part of the site build; readers do not need to run
 
 ## Extras
 
-- [Using the Orchestra Platform](extras/orchestra.qmd)
+- [Use the Orchestra Platform](extras/orchestra.qmd) to launch an isolated, time-limited RStudio session on Kubernetes, to work in your web browser, with nothing to install.

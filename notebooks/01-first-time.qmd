@@ -40,9 +40,7 @@ Package: <https://bioconductor.org/packages/BiocHubsShiny/>
 
 Primary Shiny app: <https://shiny.sph.cuny.edu/app/BiocHubsShiny/>
 
-- HTTPS certificate currently invalid. Request sent to admin.
-
-Alternative Post Connect Cloud instance: <https://link-ny-biochubsshiny.share.connect.posit.cloud>
+Alternative Posit Connect Cloud instance: <https://link-ny-biochubsshiny.share.connect.posit.cloud>
 
 ### Exported to a CSV file
 
