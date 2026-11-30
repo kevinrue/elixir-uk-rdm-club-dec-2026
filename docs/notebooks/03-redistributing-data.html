@@ -185,13 +185,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#scenario" id="toc-scenario" class="nav-link active" data-scroll-target="#scenario">Scenario</a></li>
-  <li><a href="#load-r-packages" id="toc-load-r-packages" class="nav-link" data-scroll-target="#load-r-packages">Load R packages</a></li>
-  <li><a href="#browsing-the-hubs" id="toc-browsing-the-hubs" class="nav-link" data-scroll-target="#browsing-the-hubs">Browsing the hubs</a>
+  <li><a href="#example-resources" id="toc-example-resources" class="nav-link" data-scroll-target="#example-resources">Example resources</a></li>
+  <li><a href="#activity" id="toc-activity" class="nav-link" data-scroll-target="#activity">Activity</a></li>
+  <li><a href="#user-experience" id="toc-user-experience" class="nav-link" data-scroll-target="#user-experience">User experience</a></li>
+  <li><a href="#precomputed-results" id="toc-precomputed-results" class="nav-link" data-scroll-target="#precomputed-results">Precomputed results</a>
   <ul class="collapse">
-  <li><a href="#in-r" id="toc-in-r" class="nav-link" data-scroll-target="#in-r">In R</a></li>
-  <li><a href="#online" id="toc-online" class="nav-link" data-scroll-target="#online">Online</a></li>
+  <li><a href="#browsing-experimenthub-and-annotationhub" id="toc-browsing-experimenthub-and-annotationhub" class="nav-link" data-scroll-target="#browsing-experimenthub-and-annotationhub">Browsing ExperimentHub and AnnotationHub</a></li>
+  <li><a href="#querying-experimenthub-and-annotationhub" id="toc-querying-experimenthub-and-annotationhub" class="nav-link" data-scroll-target="#querying-experimenthub-and-annotationhub">Querying ExperimentHub and AnnotationHub</a></li>
   <li><a href="#exported-to-a-csv-file" id="toc-exported-to-a-csv-file" class="nav-link" data-scroll-target="#exported-to-a-csv-file">Exported to a CSV file</a></li>
   </ul></li>
+  <li><a href="#compare-and-assess-the-metadata" id="toc-compare-and-assess-the-metadata" class="nav-link" data-scroll-target="#compare-and-assess-the-metadata">Compare and assess the metadata</a></li>
   </ul>
 </nav>
     </div>
@@ -221,17 +224,90 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="scenario">Scenario</h2>
 <p><strong>Redistributing data:</strong> Bioconductor passes on reference annotations and experimental data. Which RDM standard or practice would make the most difference if it adopted it?</p>
 </section>
-<section id="load-r-packages" class="level2">
-<h2 class="anchored" data-anchor-id="load-r-packages">Load R packages</h2>
+<section id="example-resources" class="level2">
+<h2 class="anchored" data-anchor-id="example-resources">Example resources</h2>
+<p>Bioconductor provides access to a wide range of biological data through two complementary infrastructures:</p>
+<ul>
+<li><a href="https://bioconductor.org/packages/ExperimentHub/">ExperimentHub</a>: provides access to experimental datasets from publications, research projects, and training resources.</li>
+<li><a href="https://bioconductor.org/packages/AnnotationHub/">AnnotationHub</a>: provides access to reference annotations and genomic resources from external providers such as Ensembl, NCBI, and UCSC.</li>
+</ul>
+<p>Both infrastructures maintain catalogues of resources, including metadata describing their contents, origins, and technical characteristics.</p>
+<p>Bioconductor makes these resources accessible through a common R interface, but the original data and metadata may come from different providers, each with their own standards, formats, and practices.</p>
+</section>
+<section id="activity" class="level2">
+<h2 class="anchored" data-anchor-id="activity">Activity</h2>
+<p>You are part of an institutional Research Data Management (RDM) team assessing Bioconductor’s ExperimentHub and AnnotationHub as platforms for researchers at your institution to access datasets and reference annotations originally published or maintained elsewhere, and to contribute their own resources.</p>
+<p>You want to ensure that the data your researchers access and distribute remain discoverable, traceable, interoperable, and reusable, even as upstream resources change or disappear.</p>
+<p>Bioconductor provides convenient access to a wide range of biological data, but its infrastructure and metadata practices have developed primarily to serve the needs of the R and bioinformatics communities.</p>
+<p>Your task is to evaluate how well these practices align with established RDM principles and standards, and identify opportunities to improve interoperability with the wider research data ecosystem.</p>
+<p>The precomputed results below provide access to the metadata catalogues of ExperimentHub and AnnotationHub.</p>
+<p>You do not need to install R or download any datasets. Focus on what the available metadata, documentation, and infrastructure tell you about how Bioconductor manages and redistributes research data.</p>
+</section>
+<section id="user-experience" class="level2">
+<h2 class="anchored" data-anchor-id="user-experience">User experience</h2>
+<p>Consider what you would expect from a research data infrastructure before recommending it to researchers at your institution.</p>
+<p>Please note that the vignette <a href="https://bioconductor.org/packages/devel/bioc/vignettes/HubPub/inst/doc/CreateAHubPackage.html">Creating A Hub Package: ExperimentHub or AnnotationHub</a> from the Bioconductor package <a href="https://bioconductor.org/packages/HubPub">HubPub</a> provides guidance for contributors, including how resources and their metadata are maintained over time. The sections Update the resource, Update the metadata, Remove resources, and Versioning are particularly relevant to the discussion below.</p>
+<p><strong>Metadata standards:</strong> How well does Bioconductor describe the resources it distributes?</p>
+<ul>
+<li>What metadata are available, and are they sufficient to support discovery and reuse?</li>
+<li>How do Bioconductor’s metadata practices align with established schemas?</li>
+<li>Would adopting an established schema make Bioconductor’s resources easier to discover and integrate with other services?</li>
+</ul>
+<p><strong>Provenance and attribution:</strong> How effectively does Bioconductor preserve information about the origins and processing of redistributed resources?</p>
+<ul>
+<li>Can users identify the original provider, publication, or repository?</li>
+<li>How are transformations made during import or redistribution documented?</li>
+<li>Which responsibilities should lie with Bioconductor, and which should remain with upstream providers?</li>
+</ul>
+<p><strong>Identifiers and versioning:</strong> How reliably can researchers identify, cite, and retrieve specific resources over time?</p>
+<ul>
+<li>Are existing resource identifiers sufficient for citation and persistent identification outside Bioconductor?</li>
+<li>How are updates and different versions of resources handled?</li>
+<li>What happens when an upstream resource is moved, updated, or withdrawn?</li>
+</ul>
+<p><strong>Interoperability:</strong> How easily could Bioconductor’s resources and metadata be integrated with other research data infrastructures?</p>
+<ul>
+<li>Could institutional catalogues or external services discover and interpret Bioconductor’s metadata automatically?</li>
+<li>Are metadata fields and values sufficiently standardised?</li>
+<li>Which established protocols, controlled vocabularies, or machine-readable formats could improve interoperability?</li>
+</ul>
+<p><strong>Contributing resources:</strong> What would researchers at your institution need to know before contributing their own data to Bioconductor?</p>
+<ul>
+<li>How clear are the requirements and procedures for contributing resources?</li>
+<li>Are you satisfied with the metadata, documentation, licensing, and provenance information that contributors are expected to provide?</li>
+<li>How are responsibilities for long-term maintenance, updates, and availability shared between contributors and Bioconductor?</li>
+</ul>
+<p><strong>Improvements:</strong> Which RDM standard or practice would make the greatest difference if Bioconductor adopted it?</p>
+<ul>
+<li>What shortcomings would it address?</li>
+<li>What would be required to implement it, and who would need to be involved?</li>
+<li>What would be the benefits for researchers, contributors, and other research data infrastructures?</li>
+</ul>
+</section>
+<section id="precomputed-results" class="level2">
+<h2 class="anchored" data-anchor-id="precomputed-results">Precomputed results</h2>
+<section id="browsing-experimenthub-and-annotationhub" class="level3">
+<h3 class="anchored" data-anchor-id="browsing-experimenthub-and-annotationhub">Browsing ExperimentHub and AnnotationHub</h3>
+<p>Bioconductor maintains metadata catalogues describing the resources available through ExperimentHub and AnnotationHub.</p>
+<p>These catalogues can be explored through R or browser-based interfaces.</p>
+<section id="online" class="level4">
+<h4 class="anchored" data-anchor-id="online">Online</h4>
+<p>The <a href="https://bioconductor.org/packages/BiocHubsShiny/">BiocHubsShiny</a> package provides a browser-based interface for exploring ExperimentHub and AnnotationHub.</p>
+<p>Instances of that interface are hosted at:</p>
+<ul>
+<li><a href="https://shiny.sph.cuny.edu/app/BiocHubsShiny/" class="uri">https://shiny.sph.cuny.edu/app/BiocHubsShiny/</a> (The City University of New York)</li>
+<li><a href="https://link-ny-biochubsshiny.share.connect.posit.cloud" class="uri">https://link-ny-biochubsshiny.share.connect.posit.cloud</a> (Posit Connect Cloud)</li>
+</ul>
+</section>
+<section id="in-r" class="level4">
+<h4 class="anchored" data-anchor-id="in-r">In R</h4>
+<p>For those with a live R session and the ability to install R packages during the workshop, the following code loads the ExperimentHub and AnnotationHub catalogues.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(ExperimentHub))</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(AnnotationHub))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="browsing-the-hubs" class="level2">
-<h2 class="anchored" data-anchor-id="browsing-the-hubs">Browsing the hubs</h2>
-<section id="in-r" class="level3">
-<h3 class="anchored" data-anchor-id="in-r">In R</h3>
+<section id="experimenthub" class="level5">
+<h5 class="anchored" data-anchor-id="experimenthub">ExperimentHub</h5>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ehub <span class="ot">&lt;-</span> <span class="fu">ExperimentHub</span>()</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -261,6 +337,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   EH10435 | vanPuyvelde_2022_LFQ_DIA_DIANN_report.tsv                          </code></pre>
 </div>
 </div>
+</section>
+<section id="annotationhub" class="level5">
+<h5 class="anchored" data-anchor-id="annotationhub">AnnotationHub</h5>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ahub <span class="ot">&lt;-</span> <span class="fu">AnnotationHub</span>()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -291,41 +370,112 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="online" class="level3">
-<h3 class="anchored" data-anchor-id="online">Online</h3>
-<p>Package: <a href="https://bioconductor.org/packages/BiocHubsShiny/" class="uri">https://bioconductor.org/packages/BiocHubsShiny/</a></p>
-<p>Primary Shiny app: <a href="https://shiny.sph.cuny.edu/app/BiocHubsShiny/" class="uri">https://shiny.sph.cuny.edu/app/BiocHubsShiny/</a></p>
-<ul>
-<li>HTTPS certificate currently invalid. Request sent to admin.</li>
-</ul>
-<p>Alternative Posit Connect Cloud instance: <a href="https://link-ny-biochubsshiny.share.connect.posit.cloud" class="uri">https://link-ny-biochubsshiny.share.connect.posit.cloud</a></p>
+</section>
+</section>
+<section id="querying-experimenthub-and-annotationhub" class="level3">
+<h3 class="anchored" data-anchor-id="querying-experimenthub-and-annotationhub">Querying ExperimentHub and AnnotationHub</h3>
+<p>Both hubs support searching and filtering resources based on their metadata.</p>
+<p>For example, resources can be searched by keyword:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">query</span>(ehub, <span class="st">"Zeisel"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ExperimentHub with 11 records
+# snapshotDate(): 2026-04-21
+# $dataprovider: GEO, Sten Linnarsson, linnarssonlab.org
+# $species: Mus musculus
+# $rdataclass: list, data.frame, DataFrame, DFrame, matrix, dgCMatrix, Singl...
+# additional mcols(): taxonomyid, genome, description,
+#   coordinate_1_based, maintainer, rdatadateadded, preparerclass, tags,
+#   rdatapath, sourceurl, sourcetype 
+# retrieve records with, e.g., 'object[["EH1586"]]' 
+
+           title                            
+  EH1586 | de_table_Zeisel2015_cortex       
+  EH1587 | de_table_Zeisel2015_hc           
+  EH2580 | Zeisel brain counts              
+  EH2581 | Zeisel brain rowData             
+  EH2582 | Zeisel brain colData             
+  ...      ...                              
+  EH4707 | Zeisel nervous system rowData    
+  EH4708 | Zeisel nervous system colData    
+  EH4709 | Zeisel nervous system colPairs   
+  EH4710 | Zeisel nervous system reducedDims
+  EH6747 | zeisel                           </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">query</span>(ahub, <span class="st">"Ensembl"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>AnnotationHub with 36673 records
+# snapshotDate(): 2026-04-23
+# $dataprovider: Ensembl, FANTOM5,DLRP,IUPHAR,HPRD,STRING,SWISSPROT,TREMBL,E...
+# $species: Mus musculus, Sus scrofa, Homo sapiens, Rattus norvegicus, Danio...
+# $rdataclass: TwoBitFile, GRanges, EnsDb, SQLiteFile, data.frame, OrgDb, li...
+# additional mcols(): taxonomyid, genome, description,
+#   coordinate_1_based, maintainer, rdatadateadded, preparerclass, tags,
+#   rdatapath, sourceurl, sourcetype 
+# retrieve records with, e.g., 'object[["AH5046"]]' 
+
+             title                                                       
+  AH5046   | Ensembl Genes                                               
+  AH5160   | Ensembl Genes                                               
+  AH5311   | Ensembl Genes                                               
+  AH5434   | Ensembl Genes                                               
+  AH5435   | Ensembl EST Genes                                           
+  ...        ...                                                         
+  AH122089 | LRBaseDb for Tursiops truncatus (Dolphin, v011)             
+  AH122090 | LRBaseDb for Ursus maritimus (Polar bear, v011)             
+  AH122091 | LRBaseDb for Vombatus ursinus (Common wombat, v011)         
+  AH122092 | LRBaseDb for Vulpes vulpes (Red fox, v011)                  
+  AH122093 | LRBaseDb for Xenopus tropicalis (Tropical clawed frog, v011)</code></pre>
+</div>
+</div>
 </section>
 <section id="exported-to-a-csv-file" class="level3">
 <h3 class="anchored" data-anchor-id="exported-to-a-csv-file">Exported to a CSV file</h3>
-<p>Bioconductor only provides a SQLite file that contains metadata about the datasets available.</p>
-<p>Users are expected to interact with it via R functions provided by the <em>ExperimentHub</em> and <em>AnnotationHub</em> packages.</p>
-<p>The code below exports that table of metadata to a CSV file that you can download and browse in Excel.</p>
+<p><code>ExperimentHub</code> and <code>AnnotationHub</code> expose metadata catalogues through their R interfaces, backed by SQLite databases.</p>
+<p>The following code exports the metadata tables to CSV files that can be downloaded and explored using Excel or other spreadsheet software.</p>
+<p>These exports provide a convenient way to inspect the metadata fields and compare how resources are described across the two hubs.</p>
+<section id="experimenthub-metadata" class="level4">
+<h4 class="anchored" data-anchor-id="experimenthub-metadata">ExperimentHub metadata</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>edata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(S4Vectors<span class="sc">::</span><span class="fu">mcols</span>(ehub))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="st">"03-redistributing-data"</span>))</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="st">"03-redistributing-data"</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(edata, <span class="st">"03-redistributing-data/ExperimentHub_metadata.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>edata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(S4Vectors<span class="sc">::</span><span class="fu">mcols</span>(ehub))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="st">"03-redistributing-data"</span>))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="st">"03-redistributing-data"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(edata, <span class="st">"03-redistributing-data/ExperimentHub_metadata.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Download the output CSV file <a href="03-redistributing-data/ExperimentHub_metadata.csv">here</a></p>
+</section>
+<section id="annotationhub-metadata" class="level4">
+<h4 class="anchored" data-anchor-id="annotationhub-metadata">AnnotationHub metadata</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>adata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(S4Vectors<span class="sc">::</span><span class="fu">mcols</span>(ahub))</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="st">"03-redistributing-data"</span>))</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="st">"03-redistributing-data"</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(adata, <span class="st">"03-redistributing-data/AnnotationHub_metadata.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>adata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(S4Vectors<span class="sc">::</span><span class="fu">mcols</span>(ahub))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="st">"03-redistributing-data"</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="st">"03-redistributing-data"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(adata, <span class="st">"03-redistributing-data/AnnotationHub_metadata.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Download the output CSV file <a href="03-redistributing-data/AnnotationHub_metadata.csv">here</a></p>
-
-
 </section>
+</section>
+</section>
+<section id="compare-and-assess-the-metadata" class="level2">
+<h2 class="anchored" data-anchor-id="compare-and-assess-the-metadata">Compare and assess the metadata</h2>
+<p>The two CSV exports provide an opportunity to examine how Bioconductor describes resources from different sources.</p>
+<p>Consider comparing fields such as:</p>
+<p>title: how resources are named and identified.</p>
+<p>dataprovider: how the original source is attributed.</p>
+<p>sourceurl: whether resources link back to their original location.</p>
+<p>sourcetype: how the original data format is described.</p>
+<p>rdataclass: how the resource is represented within Bioconductor.</p>
+<p>species, taxonomyid, and genome: how biological context is recorded.</p>
+<p>description and tags: how resources are described for discovery.</p>
+<p>Which fields would another research data catalogue be able to interpret automatically, and which might require additional documentation or standardisation?</p>
+
+
 </section>
 
 </main> <!-- /main -->

@@ -8,16 +8,108 @@ title: "Breakout room - Redistributing data"
 Bioconductor passes on reference annotations and experimental data.
 Which RDM standard or practice would make the most difference if it adopted it?
 
-## Load R packages
+## Example resources
+
+Bioconductor provides access to a wide range of biological data through two complementary infrastructures:
+
+- [ExperimentHub](https://bioconductor.org/packages/ExperimentHub/):
+  provides access to experimental datasets from publications, research projects, and training resources.
+- [AnnotationHub](https://bioconductor.org/packages/AnnotationHub/):
+  provides access to reference annotations and genomic resources from external providers such as Ensembl, NCBI, and UCSC.
+
+Both infrastructures maintain catalogues of resources, including metadata describing their contents, origins, and technical characteristics.
+
+Bioconductor makes these resources accessible through a common R interface, but the original data and metadata may come from different providers, each with their own standards, formats, and practices.
+
+## Activity
+
+You are part of an institutional Research Data Management (RDM) team assessing Bioconductor's ExperimentHub and AnnotationHub as platforms for researchers at your institution to access datasets and reference annotations originally published or maintained elsewhere, and to contribute their own resources.
+
+You want to ensure that the data your researchers access and distribute remain discoverable, traceable, interoperable, and reusable, even as upstream resources change or disappear.
+
+Bioconductor provides convenient access to a wide range of biological data, but its infrastructure and metadata practices have developed primarily to serve the needs of the R and bioinformatics communities.
+
+Your task is to evaluate how well these practices align with established RDM principles and standards, and identify opportunities to improve interoperability with the wider research data ecosystem.
+
+The precomputed results below provide access to the metadata catalogues of ExperimentHub and AnnotationHub.
+
+You do not need to install R or download any datasets. Focus on what the available metadata, documentation, and infrastructure tell you about how Bioconductor manages and redistributes research data.
+
+## User experience
+
+Consider what you would expect from a research data infrastructure before recommending it to researchers at your institution.
+
+Please note that the vignette [Creating A Hub Package: ExperimentHub or AnnotationHub](https://bioconductor.org/packages/devel/bioc/vignettes/HubPub/inst/doc/CreateAHubPackage.html) from the Bioconductor package [HubPub](https://bioconductor.org/packages/HubPub) provides guidance for contributors, including how resources and their metadata are maintained over time. The sections Update the resource, Update the metadata, Remove resources, and Versioning are particularly relevant to the discussion below.
+
+**Metadata standards:**
+How well does Bioconductor describe the resources it distributes?
+
+- What metadata are available, and are they sufficient to support discovery and reuse?
+- How do Bioconductor's metadata practices align with established schemas?
+- Would adopting an established schema make Bioconductor's resources easier to discover and integrate with other services?
+
+**Provenance and attribution:**
+How effectively does Bioconductor preserve information about the origins and processing of redistributed resources?
+
+- Can users identify the original provider, publication, or repository?
+- How are transformations made during import or redistribution documented?
+- Which responsibilities should lie with Bioconductor, and which should remain with upstream providers?
+
+**Identifiers and versioning:**
+How reliably can researchers identify, cite, and retrieve specific resources over time?
+
+- Are existing resource identifiers sufficient for citation and persistent identification outside Bioconductor?
+- How are updates and different versions of resources handled?
+- What happens when an upstream resource is moved, updated, or withdrawn?
+
+**Interoperability:**
+How easily could Bioconductor's resources and metadata be integrated with other research data infrastructures?
+
+- Could institutional catalogues or external services discover and interpret Bioconductor's metadata automatically?
+- Are metadata fields and values sufficiently standardised?
+- Which established protocols, controlled vocabularies, or machine-readable formats could improve interoperability?
+
+**Contributing resources:**
+What would researchers at your institution need to know before contributing their own data to Bioconductor?
+
+- How clear are the requirements and procedures for contributing resources?
+- Are you satisfied with the metadata, documentation, licensing, and provenance information that contributors are expected to provide?
+- How are responsibilities for long-term maintenance, updates, and availability shared between contributors and Bioconductor?
+
+**Improvements:**
+Which RDM standard or practice would make the greatest difference if Bioconductor adopted it?
+
+- What shortcomings would it address?
+- What would be required to implement it, and who would need to be involved?
+- What would be the benefits for researchers, contributors, and other research data infrastructures?
+
+## Precomputed results
+
+### Browsing ExperimentHub and AnnotationHub
+
+Bioconductor maintains metadata catalogues describing the resources available through ExperimentHub and AnnotationHub.
+
+These catalogues can be explored through R or browser-based interfaces.
+
+#### Online
+
+The [BiocHubsShiny](https://bioconductor.org/packages/BiocHubsShiny/) package provides a browser-based interface for exploring ExperimentHub and AnnotationHub.
+
+Instances of that interface are hosted at:
+
+- <https://shiny.sph.cuny.edu/app/BiocHubsShiny/> (The City University of New York)
+- <https://link-ny-biochubsshiny.share.connect.posit.cloud> (Posit Connect Cloud)
+
+#### In R
+
+For those with a live R session and the ability to install R packages during the workshop, the following code loads the ExperimentHub and AnnotationHub catalogues.
 
 ```{r}
 suppressPackageStartupMessages(library(ExperimentHub))
 suppressPackageStartupMessages(library(AnnotationHub))
 ```
 
-## Browsing the hubs
-
-### In R
+##### ExperimentHub
 
 ```{r}
 ehub <- ExperimentHub()
@@ -25,29 +117,37 @@ ehub <- ExperimentHub()
 ehub
 ```
 
+##### AnnotationHub
+
 ```{r}
 ahub <- AnnotationHub()
 
 ahub
 ```
 
-### Online
+### Querying ExperimentHub and AnnotationHub
 
-Package: <https://bioconductor.org/packages/BiocHubsShiny/>
+Both hubs support searching and filtering resources based on their metadata.
 
-Primary Shiny app: <https://shiny.sph.cuny.edu/app/BiocHubsShiny/>
+For example, resources can be searched by keyword:
 
-- HTTPS certificate currently invalid. Request sent to admin.
+```{r}
+query(ehub, "Zeisel")
+```
 
-Alternative Posit Connect Cloud instance: <https://link-ny-biochubsshiny.share.connect.posit.cloud>
+```{r}
+query(ahub, "Ensembl")
+```
 
 ### Exported to a CSV file
 
-Bioconductor only provides a SQLite file that contains metadata about the datasets available.
+`ExperimentHub` and `AnnotationHub` expose metadata catalogues through their R interfaces, backed by SQLite databases.
 
-Users are expected to interact with it via R functions provided by the *ExperimentHub* and *AnnotationHub* packages.
+The following code exports the metadata tables to CSV files that can be downloaded and explored using Excel or other spreadsheet software.
 
-The code below exports that table of metadata to a CSV file that you can download and browse in Excel.
+These exports provide a convenient way to inspect the metadata fields and compare how resources are described across the two hubs.
+
+#### ExperimentHub metadata
 
 ```{r}
 edata <- as.data.frame(S4Vectors::mcols(ehub))
@@ -60,6 +160,8 @@ write.csv(edata, "03-redistributing-data/ExperimentHub_metadata.csv", row.names 
 
 Download the output CSV file [here](03-redistributing-data/ExperimentHub_metadata.csv)
 
+#### AnnotationHub metadata
+
 ```{r}
 adata <- as.data.frame(S4Vectors::mcols(ahub))
 
@@ -70,3 +172,25 @@ write.csv(adata, "03-redistributing-data/AnnotationHub_metadata.csv", row.names 
 ```
 
 Download the output CSV file [here](03-redistributing-data/AnnotationHub_metadata.csv)
+
+## Compare and assess the metadata
+
+The two CSV exports provide an opportunity to examine how Bioconductor describes resources from different sources.
+
+Consider comparing fields such as:
+
+title: how resources are named and identified.
+
+dataprovider: how the original source is attributed.
+
+sourceurl: whether resources link back to their original location.
+
+sourcetype: how the original data format is described.
+
+rdataclass: how the resource is represented within Bioconductor.
+
+species, taxonomyid, and genome: how biological context is recorded.
+
+description and tags: how resources are described for discovery.
+
+Which fields would another research data catalogue be able to interpret automatically, and which might require additional documentation or standardisation?
