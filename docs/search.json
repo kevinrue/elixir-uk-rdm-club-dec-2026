@@ -44,7 +44,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Precomputed results",
+    "title": "Precomputed notebooks",
     "section": "",
     "text": "Welcome to the ELIXIR-UK RDM Club notebook showcase.\nThis site presents four Quarto notebooks providing precomputed results as a starting point for discussion focused on different scenarios in each of the breakout rooms. The notebooks are rendered as part of the site build; readers do not need to run the analyses."
   },
@@ -256,26 +256,26 @@
     "href": "notebooks/04-is-bioc-fair.html",
     "title": "Breakout room - Is Bioconductor FAIR?",
     "section": "",
-    "text": "The Bioconductor FAIR data sharing working group:\n\nBioconductor Working Groups: Guidelines and activities provides a brief description of the working group\n#fair-data-sharing is the dedicated communication channel on the Bioconductor Zulip Chat https://chat.bioconductor.org/\n\nKey outputs to date:\n\nsavingBiocObjects workflow package\n\nVignette Saving Bioconductor Objects for Sharing"
+    "text": "Is Bioconductor FAIR? The Bioconductor FAIR data sharing working group was established to develop recommendations and resources to help researchers share and reuse rich biological datasets.\nHow accessible and useful is its existing guidance, and what should the working group prioritise next?"
   },
   {
     "objectID": "notebooks/04-is-bioc-fair.html#scenario",
     "href": "notebooks/04-is-bioc-fair.html#scenario",
     "title": "Breakout room - Is Bioconductor FAIR?",
     "section": "",
-    "text": "The Bioconductor FAIR data sharing working group:\n\nBioconductor Working Groups: Guidelines and activities provides a brief description of the working group\n#fair-data-sharing is the dedicated communication channel on the Bioconductor Zulip Chat https://chat.bioconductor.org/\n\nKey outputs to date:\n\nsavingBiocObjects workflow package\n\nVignette Saving Bioconductor Objects for Sharing"
+    "text": "Is Bioconductor FAIR? The Bioconductor FAIR data sharing working group was established to develop recommendations and resources to help researchers share and reuse rich biological datasets.\nHow accessible and useful is its existing guidance, and what should the working group prioritise next?"
   },
   {
     "objectID": "notebooks/04-is-bioc-fair.html#activity",
     "href": "notebooks/04-is-bioc-fair.html#activity",
     "title": "Breakout room - Is Bioconductor FAIR?",
     "section": "Activity",
-    "text": "Activity\nThe Bioconductor community has long emphasised interoperability between packages across its ecosystem, as well as support for standard bioinformatics file formats.\nWith the rapid development of new analytical methods, increasingly assisted by AI, ensuring that rich biological datasets can be shared and reused effectively is more important than ever.\nThe Bioconductor FAIR data sharing working group was established to develop recommendations, documentation, and training materials for users, particularly those new to Bioconductor. It also provides a forum to explore future directions for software development, both within Bioconductor and across other open-source communities, to support the sharing and reuse of rich datasets.\n\nUser experience\nConsider the first vignette, Saving Bioconductor Objects for Sharing, from the savingBiocObjects workflow package.\n\nAccessibility: How approachable is this vignette for someone new to R or Bioconductor?\nPrerequisites: What knowledge or skills might beginners need before working through it?\nSignposting: What additional resources, documentation, or tools should the vignette point users towards?\nLearning path: Where does this vignette fit in a user’s learning journey, and what should they already know or be able to do before engaging with it?"
+    "text": "Activity\nThe Bioconductor community has long emphasised interoperability between packages across its ecosystem, as well as support for standard bioinformatics file formats.\nWith the rapid development of new analytical methods, increasingly assisted by AI, ensuring that rich biological datasets can be shared and reused effectively is more important than ever.\nThe Bioconductor FAIR data sharing working group was established to develop recommendations, documentation, and training materials for users, particularly those new to Bioconductor. It also provides a forum to explore future directions for software development, both within Bioconductor and across other open-source communities, to support the sharing and reuse of rich datasets.\nYou have been invited to provide feedback on the working group’s first guidance material, the vignette Saving Bioconductor Objects for Sharing.\nYour task is to assess how effectively this resource helps researchers understand the options available for sharing Bioconductor objects, and identify opportunities to improve the guidance and support available to the community.\nYou do not need to install R or run any code. Focus on the documentation, its intended audience, and how it could better support researchers with different backgrounds and levels of experience.\n\nUser experience\nConsider the vignette from the perspective of someone who wants to share a biological dataset but may have limited experience with R, Bioconductor, or research data management.\nAccessibility: How approachable is the vignette for someone new to R or Bioconductor?\n\nIs the purpose of the vignette clear from the beginning?\nAre the terminology, examples, and explanations accessible to beginners?\nCould someone without prior knowledge of Bioconductor understand the available options and their implications?\n\nPrerequisites: What knowledge or skills might users need before working through the vignette?\n\nWhat understanding of R, Bioconductor data structures, or file formats is assumed?\nAre these prerequisites clearly explained?\nWhat additional introductory material might help users get started?\n\nSignposting: How effectively does the vignette connect users to other relevant resources and tools?\n\nWhat additional documentation, tutorials, or external resources should it point towards?\nAre users directed towards appropriate data repositories, metadata standards, or sharing practices?\nHow could the documentation better connect Bioconductor with the wider RDM ecosystem?\n\nLearning path: Where does this vignette fit in a user’s learning journey?\n\nWhat should users already know or be able to do before engaging with it?\nWhat should they be able to accomplish after completing it?\nWhat additional guidance might help users move from saving an object locally to sharing a dataset that others can reliably discover, interpret, and reuse?\n\nFuture directions: What should the FAIR data sharing working group prioritise next?\n\nWhat important aspects of sharing and reusing Bioconductor data are not yet sufficiently addressed?\nWhere could collaboration with other open-source communities or RDM initiatives make the greatest difference?\nWhat one improvement to documentation, training, or software would you recommend to the working group?"
   },
   {
     "objectID": "index.html#extras",
     "href": "index.html#extras",
-    "title": "Precomputed results",
+    "title": "Precomputed notebooks",
     "section": "Extras",
     "text": "Extras\n\nUse the Orchestra Platform to launch an isolated, time-limited RStudio session on Kubernetes, to work in your web browser, with nothing to install."
   },
@@ -303,7 +303,7 @@
   {
     "objectID": "index.html#breakout-rooms",
     "href": "index.html#breakout-rooms",
-    "title": "Precomputed results",
+    "title": "Precomputed notebooks",
     "section": "Breakout rooms",
     "text": "Breakout rooms\n\nFirst-time visitor\nHanded a dataset\nRedistributing data\nIs Bioconductor FAIR?"
   },
@@ -369,5 +369,12 @@
     "title": "Breakout room - Redistributing data",
     "section": "Compare and assess the metadata",
     "text": "Compare and assess the metadata\nThe two CSV exports provide an opportunity to examine how Bioconductor describes resources from different sources.\nConsider comparing fields such as:\ntitle: how resources are named and identified.\ndataprovider: how the original source is attributed.\nsourceurl: whether resources link back to their original location.\nsourcetype: how the original data format is described.\nrdataclass: how the resource is represented within Bioconductor.\nspecies, taxonomyid, and genome: how biological context is recorded.\ndescription and tags: how resources are described for discovery.\nWhich fields would another research data catalogue be able to interpret automatically, and which might require additional documentation or standardisation?"
+  },
+  {
+    "objectID": "notebooks/04-is-bioc-fair.html#example-resources",
+    "href": "notebooks/04-is-bioc-fair.html#example-resources",
+    "title": "Breakout room - Is Bioconductor FAIR?",
+    "section": "Example resources",
+    "text": "Example resources\nThe Bioconductor FAIR data sharing working group aims to improve the interoperability and reusability of Bioconductor objects, including across programming languages and over time.\n\nBioconductor Working Groups: Guidelines and activities provides a brief description of the working group.\n#fair-data-sharing is the dedicated communication channel on the Bioconductor Zulip Chat.\n\nKey outputs to date:\n\nsavingBiocObjects workflow package.\nVignette Saving Bioconductor Objects for Sharing."
   }
 ]

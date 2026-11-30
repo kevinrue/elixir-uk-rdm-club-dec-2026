@@ -4,16 +4,22 @@ title: "Breakout room - Is Bioconductor FAIR?"
 
 ## Scenario
 
-The Bioconductor **FAIR data sharing** working group:
+**Is Bioconductor FAIR?**
+The Bioconductor **FAIR data sharing** working group was established to develop recommendations and resources to help researchers share and reuse rich biological datasets.
 
-- [Bioconductor Working Groups: Guidelines and activities](https://workinggroups.bioconductor.org/currently-active-working-groups-committees.html#fair-data-sharing) provides a brief description of the working group
+How accessible and useful is its existing guidance, and what should the working group prioritise next?
 
-- [#fair-data-sharing](https://community-bioc.zulipchat.com/#narrow/channel/609880-fair-data-sharing) is the dedicated communication channel on the Bioconductor Zulip Chat <https://chat.bioconductor.org/>
+## Example resources
+
+The Bioconductor FAIR data sharing working group aims to improve the interoperability and reusability of Bioconductor objects, including across programming languages and over time.
+
+- [Bioconductor Working Groups: Guidelines and activities](https://workinggroups.bioconductor.org/currently-active-working-groups-committees.html#fair-data-sharing) provides a brief description of the working group.
+- [#fair-data-sharing](https://community-bioc.zulipchat.com/#narrow/channel/609880-fair-data-sharing) is the dedicated communication channel on the [Bioconductor Zulip Chat](https://chat.bioconductor.org/).
 
 Key outputs to date:
 
-- [savingBiocObjects](https://bioconductor.org/packages/devel/workflows/html/savingBiocObjects.html) workflow package
-  + Vignette [Saving Bioconductor Objects for Sharing](https://bioconductor.org/packages/release/workflows/vignettes/savingBiocObjects/inst/doc/savingBiocObjects.html)
+- [savingBiocObjects](https://bioconductor.org/packages/devel/workflows/html/savingBiocObjects.html) workflow package.
+- Vignette [Saving Bioconductor Objects for Sharing](https://bioconductor.org/packages/release/workflows/vignettes/savingBiocObjects/inst/doc/savingBiocObjects.html).
 
 ## Activity
 
@@ -21,16 +27,50 @@ The Bioconductor community has long emphasised interoperability between packages
 
 With the rapid development of new analytical methods, increasingly assisted by AI, ensuring that rich biological datasets can be shared and reused effectively is more important than ever.
 
-The Bioconductor FAIR data sharing working group was established to develop recommendations, documentation, and training materials for users, particularly those new to Bioconductor. It also provides a forum to explore future directions for software development, both within Bioconductor and across other open-source communities, to support the sharing and reuse of rich datasets.
+The Bioconductor **FAIR data sharing** working group was established to develop recommendations, documentation, and training materials for users, **particularly those new to Bioconductor**.
+It also provides a forum to explore future directions for software development, both within Bioconductor and across other open-source communities, to support the sharing and reuse of rich datasets.
+
+You have been invited to provide feedback on the working group's first guidance material, the vignette [Saving Bioconductor Objects for Sharing](https://bioconductor.org/packages/release/workflows/vignettes/savingBiocObjects/inst/doc/savingBiocObjects.html).
+
+Your task is to assess how effectively this resource helps researchers understand the options available for sharing Bioconductor objects, and identify opportunities to improve the guidance and support available to the community.
+
+You do not need to install R or run any code. Focus on the documentation, its intended audience, and how it could better support researchers with different backgrounds and levels of experience.
 
 ### User experience
 
-Consider the first vignette, [Saving Bioconductor Objects for Sharing](https://bioconductor.org/packages/release/workflows/vignettes/savingBiocObjects/inst/doc/savingBiocObjects.html), from the [savingBiocObjects](https://bioconductor.org/packages/devel/workflows/html/savingBiocObjects.html) workflow package.
+Consider the vignette from the perspective of someone who wants to share a biological dataset but may have limited experience with R, Bioconductor, or research data management.
 
-- **Accessibility:** How approachable is this vignette for someone new to R or Bioconductor?
+**Accessibility:**
+How approachable is the vignette for someone new to R or Bioconductor?
 
-- **Prerequisites:** What knowledge or skills might beginners need before working through it?
+- Is the purpose of the vignette clear from the beginning?
+- Are the terminology, examples, and explanations accessible to beginners?
+- Could someone without prior knowledge of Bioconductor understand the available options and their implications?
 
-- **Signposting:** What additional resources, documentation, or tools should the vignette point users towards?
+**Prerequisites:**
+What knowledge or skills might users need before working through the vignette?
 
-- **Learning path:** Where does this vignette fit in a user's learning journey, and what should they already know or be able to do before engaging with it?
+- What understanding of R, Bioconductor data structures, or file formats is assumed?
+- Are these prerequisites clearly explained?
+- What additional introductory material might help users get started?
+
+**Signposting:**
+How effectively does the vignette connect users to other relevant resources and tools?
+
+- What additional documentation, tutorials, or external resources should it point towards?
+- Are users directed towards appropriate data repositories, metadata standards, or sharing practices?
+- How could the documentation better connect Bioconductor with the wider RDM ecosystem?
+
+**Learning path:**
+Where does this vignette fit in a user's learning journey?
+
+- What should users already know or be able to do before engaging with it?
+- What should they be able to accomplish after completing it?
+- What additional guidance might help users move from saving an object locally to sharing a dataset that others can reliably discover, interpret, and reuse?
+
+**Future directions:**
+What should the FAIR data sharing working group prioritise next?
+
+- What important aspects of sharing and reusing Bioconductor data are not yet sufficiently addressed?
+- Where could collaboration with other open-source communities or RDM initiatives make the greatest difference?
+- What one improvement to documentation, training, or software would you recommend to the working group?

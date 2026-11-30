@@ -1,10 +1,10 @@
 ---
-title: "Precomputed results"
+title: "Precomputed notebooks"
 ---
 
 Welcome to the ELIXIR-UK RDM Club notebook showcase.
 
-This site presents four Quarto notebooks providing **precomputed results**
+This site presents four Quarto notebooks providing **precomputed** results
 as a starting point for discussion focused on different scenarios in each of the breakout rooms.
 The notebooks are rendered as part of the site build; readers do not need to run the analyses.
 
