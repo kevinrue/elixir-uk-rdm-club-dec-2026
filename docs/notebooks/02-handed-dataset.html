@@ -186,20 +186,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#scenario" id="toc-scenario" class="nav-link active" data-scroll-target="#scenario">Scenario</a></li>
   <li><a href="#example-dataset" id="toc-example-dataset" class="nav-link" data-scroll-target="#example-dataset">Example dataset</a></li>
-  <li><a href="#load-r-packages" id="toc-load-r-packages" class="nav-link" data-scroll-target="#load-r-packages">Load R packages</a></li>
+  <li><a href="#activity" id="toc-activity" class="nav-link" data-scroll-target="#activity">Activity</a></li>
+  <li><a href="#user-experience" id="toc-user-experience" class="nav-link" data-scroll-target="#user-experience">User experience</a></li>
+  <li><a href="#precomputed-results" id="toc-precomputed-results" class="nav-link" data-scroll-target="#precomputed-results">Precomputed results</a>
+  <ul class="collapse">
   <li><a href="#fetch-data" id="toc-fetch-data" class="nav-link" data-scroll-target="#fetch-data">Fetch data</a></li>
   <li><a href="#display-the-object" id="toc-display-the-object" class="nav-link" data-scroll-target="#display-the-object">Display the object</a></li>
   <li><a href="#assay-names" id="toc-assay-names" class="nav-link" data-scroll-target="#assay-names">Assay names</a></li>
-  <li><a href="#assays" id="toc-assays" class="nav-link" data-scroll-target="#assays">Assays</a></li>
-  <li><a href="#row-names" id="toc-row-names" class="nav-link" data-scroll-target="#row-names">Row names</a></li>
-  <li><a href="#column-names" id="toc-column-names" class="nav-link" data-scroll-target="#column-names">Column names</a></li>
-  <li><a href="#gene-metadata" id="toc-gene-metadata" class="nav-link" data-scroll-target="#gene-metadata">Gene metadata</a></li>
-  <li><a href="#sample-metadata" id="toc-sample-metadata" class="nav-link" data-scroll-target="#sample-metadata">Sample metadata</a></li>
-  <li><a href="#alternative-experiment-names" id="toc-alternative-experiment-names" class="nav-link" data-scroll-target="#alternative-experiment-names">Alternative experiment names</a></li>
-  <li><a href="#alternative-experiment-ercc" id="toc-alternative-experiment-ercc" class="nav-link" data-scroll-target="#alternative-experiment-ercc">Alternative Experiment: ERCC</a>
-  <ul class="collapse">
-  <li><a href="#row-names-1" id="toc-row-names-1" class="nav-link" data-scroll-target="#row-names-1">Row names</a></li>
-  <li><a href="#feature-metadata" id="toc-feature-metadata" class="nav-link" data-scroll-target="#feature-metadata">Feature metadata</a></li>
+  <li><a href="#gene-identifiers-and-metadata" id="toc-gene-identifiers-and-metadata" class="nav-link" data-scroll-target="#gene-identifiers-and-metadata">Gene identifiers and metadata</a></li>
+  <li><a href="#cell-identifiers-and-metadata" id="toc-cell-identifiers-and-metadata" class="nav-link" data-scroll-target="#cell-identifiers-and-metadata">Cell identifiers and metadata</a></li>
+  <li><a href="#alternative-experiments" id="toc-alternative-experiments" class="nav-link" data-scroll-target="#alternative-experiments">Alternative experiments</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -232,27 +228,79 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="example-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="example-dataset">Example dataset</h2>
-<blockquote class="blockquote">
-<p>“All scRNAseq datasets have the import scripts in the package source code, e.g., <a href="https://github.com/LTLA/scRNAseq/blob/master/scripts/zeisel-brain-2015/2023-12-14.Rmd" class="uri">https://github.com/LTLA/scRNAseq/blob/master/scripts/zeisel-brain-2015/2023-12-14.Rmd</a>”</p>
-</blockquote>
-<p>More (single-cell) datasets: <a href="https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData" class="uri">https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData</a></p>
+<p>We continue with the <strong>Zeisel et al., 2015</strong> dataset introduced in the first breakout room.</p>
+<p>The dataset is available through the <a href="https://bioconductor.org/packages/scRNAseq/">scRNAseq</a> package as a <a href="https://bioconductor.org/packages/SingleCellExperiment/">SingleCellExperiment</a> object.</p>
+<p>The package also provides scripts documenting how datasets were imported and prepared for redistribution, in this case <a href="https://github.com/LTLA/scRNAseq/blob/master/scripts/zeisel-brain-2015/2023-12-14.Rmd">scripts/zeisel-brain-2015/2023-12-14.Rmd</a>.</p>
+<p>Adventurous souls may try to explore more (single-cell) datasets: <a href="https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData" class="uri">https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData</a></p>
 </section>
-<section id="load-r-packages" class="level2">
-<h2 class="anchored" data-anchor-id="load-r-packages">Load R packages</h2>
+<section id="activity" class="level2">
+<h2 class="anchored" data-anchor-id="activity">Activity</h2>
+<p>You are a researcher who has received a <code>SingleCellExperiment</code> object containing the <strong>Zeisel et al., 2015</strong> dataset.</p>
+<p>The data have already been downloaded and prepared for analysis using Bioconductor packages. You can inspect the expression matrix and associated metadata, but you did not perform the original experiment or the processing steps used to create this object.</p>
+<p>Before using the dataset in your own analysis, you want to establish where the data came from, how they were processed, and whether the information provided is sufficient to interpret and reuse them confidently.</p>
+<p>The precomputed results below show the structure and contents of the object, including its assays, gene annotations, cell metadata, and additional experimental information.</p>
+<p>You do not need to install R or download the dataset. Focus on what you can learn from the displayed results and the linked documentation.</p>
+</section>
+<section id="user-experience" class="level2">
+<h2 class="anchored" data-anchor-id="user-experience">User experience</h2>
+<p>Consider what you would need to know before reusing a dataset that someone else has prepared and shared.</p>
+<p><strong>Metadata:</strong> What information do you require to understand and interpret the dataset? Which details are available in the object, and which are missing or difficult to find?</p>
+<ul>
+<li>Are the gene and cell identifiers sufficiently documented?</li>
+<li>Can you understand the meaning of the metadata fields and their values?</li>
+</ul>
+<p><strong>Provenance:</strong> Can you establish where the data originated and how they were transformed into the Bioconductor object?</p>
+<ul>
+<li>Can you trace the processing steps between the original experimental data and the count matrix provided?</li>
+<li>How far upstream should provenance be documented: published count matrices, processed sequencing files, or raw FASTQ files?</li>
+</ul>
+<p><strong>Documentation:</strong> How easily can you find additional information about the dataset and its processing history?</p>
+<ul>
+<li>Is the import script sufficient to understand how the Bioconductor object was created?</li>
+<li>What information should be included directly in the object, and what could be provided through external documentation?</li>
+</ul>
+<p><strong>Interoperability:</strong> How easily could you interpret and reuse this dataset outside its original Bioconductor context?</p>
+<ul>
+<li>Are the metadata fields and their values sufficiently standardised?</li>
+<li>What additional information would help another researcher or software tool interpret the dataset correctly?</li>
+</ul>
+<p><strong>Improvements:</strong> What could Bioconductor do to make datasets easier to understand, verify, and reuse?</p>
+<ul>
+<li>How much metadata and provenance should Bioconductor preserve when redistributing datasets?</li>
+<li>When is it sufficient to link to metadata maintained elsewhere, and when should information be included directly?</li>
+</ul>
+</section>
+<section id="precomputed-results" class="level2">
+<h2 class="anchored" data-anchor-id="precomputed-results">Precomputed results</h2>
+<section id="fetch-data" class="level3">
+<h3 class="anchored" data-anchor-id="fetch-data">Fetch data</h3>
+<p>The <a href="https://bioconductor.org/packages/scRNAseq/">scRNAseq</a> package provides convenient access to published single-cell RNA-sequencing datasets.</p>
+<p>The following code loads the package and retrieves the <strong>Zeisel et al., 2015</strong> dataset, preprocessed into a Bioconductor <a href="https://bioconductor.org/packages/SingleCellExperiment/">SingleCellExperiment</a> object.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(scRNAseq))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(scRNAseq))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sce.zeisel <span class="ot">&lt;-</span> <span class="fu">ZeiselBrainData</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ensembl =</span> <span class="cn">TRUE</span>, <span class="co"># use Ensembl identifiers rather than gene symbols (default: FALSE)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">location =</span> <span class="cn">TRUE</span>, <span class="co"># include genomic coordinates (default: FALSE)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">legacy =</span> <span class="cn">TRUE</span>   <span class="co"># pull data from ExperimentHub backend, not gypsum</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>see ?scRNAseq and browseVignettes('scRNAseq') for documentation</code></pre>
 </div>
-</section>
-<section id="fetch-data" class="level2">
-<h2 class="anchored" data-anchor-id="fetch-data">Fetch data</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sce.zeisel <span class="ot">&lt;-</span> <span class="fu">ZeiselBrainData</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">ensembl =</span> <span class="cn">TRUE</span>, <span class="co"># use Ensembl identifiers rather than gene symbols (default: FALSE)</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">location =</span> <span class="cn">TRUE</span>, <span class="co"># include genomic coordinates (default: FALSE)</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">legacy =</span> <span class="cn">FALSE</span>   <span class="co"># pull data from gypsum backend, not ExperimentHub</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>loading from cache</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>see ?scRNAseq and browseVignettes('scRNAseq') for documentation</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>loading from cache</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>see ?scRNAseq and browseVignettes('scRNAseq') for documentation</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>loading from cache
+loading from cache</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>require("ensembldb")</code></pre>
@@ -261,11 +309,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Warning: Unable to map 1565 of 20006 requested IDs.</code></pre>
 </div>
 </div>
+<p><strong>Note:</strong> With <code>legacy = TRUE</code>, this example retrieves the dataset from the ExperimentHub backend rather than the newer gypsum infrastructure. This distinction is relevant when considering where and how data are stored.</p>
 </section>
-<section id="display-the-object" class="level2">
-<h2 class="anchored" data-anchor-id="display-the-object">Display the object</h2>
+<section id="display-the-object" class="level3">
+<h3 class="anchored" data-anchor-id="display-the-object">Display the object</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sce.zeisel</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sce.zeisel</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>class: SingleCellExperiment 
 dim: 18441 3005 
@@ -276,82 +325,86 @@ rownames(18441): ENSMUSG00000029669 ENSMUSG00000046982 ...
 rowData names(2): featureType originalName
 colnames(3005): 1772071015_C02 1772071017_G12 ... 1772066098_A12
   1772058148_F03
-colData names(9): tissue group # ... level1class level2class
+colData names(10): tissue group # ... level1class level2class
 reducedDimNames(0):
-mainExpName: gene
-altExpNames(2): repeat ERCC</code></pre>
+mainExpName: endogenous
+altExpNames(2): ERCC repeat</code></pre>
 </div>
 </div>
-<p>This is a Bioconductor <a href="https://bioconductor.org/packages/SingleCellExperiment/">SingleCellExperiment</a> object.</p>
+<p>The dataset is represented as a Bioconductor <a href="https://bioconductor.org/packages/SingleCellExperiment/">SingleCellExperiment</a> object.</p>
+<p>This data structure stores experimental measurements alongside annotations describing the measured features (genes) and observations (cells).</p>
+<p>A schematic of the <code>SingleCellExperiment</code> data structure is available at <a href="https://robertamezquita.github.io/orchestratingSingleCellAnalysis/data-infrastructure.html">Data Infrastructure</a>.</p>
 </section>
-<section id="assay-names" class="level2">
-<h2 class="anchored" data-anchor-id="assay-names">Assay names</h2>
+<section id="assay-names" class="level3">
+<h3 class="anchored" data-anchor-id="assay-names">Assay names</h3>
+<p>Assays contain the experimental measurements, typically represented as matrices with genes in rows and cells in columns.</p>
+<p>Naming assays is optional but recommended to remind users what data each assay contains (e.g.&nbsp;raw counts, normalised counts, scaled counts).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">assayNames</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">assayNames</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "counts"</code></pre>
 </div>
 </div>
-</section>
-<section id="assays" class="level2">
-<h2 class="anchored" data-anchor-id="assays">Assays</h2>
-<p>All the assays in a <code>SingleCellExperiment</code>object have the same dimensions (rows, columns).</p>
-<p>This object contains a single assay.</p>
-<p>We show the first 10 rows (genes) and first 10 columns (cells) to limit the output size.</p>
+<p>All assays in a <code>SingleCellExperiment</code> object have the same dimensions.</p>
+<p>This object contains a single assay, named “counts”.</p>
+<p>The following output shows the first 10 genes and first 10 cells (to avoid overflowing this notebook).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">assay</span>(sce.zeisel, <span class="st">"counts"</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">assay</span>(sce.zeisel, <span class="st">"counts"</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>10 x 10 sparse Matrix of class "dgCMatrix"</code></pre>
+<pre><code>                   1772071015_C02 1772071017_G12 1772071017_A05 1772071014_B06
+ENSMUSG00000029669              0              0              0              3
+ENSMUSG00000046982              3              1              0              2
+ENSMUSG00000039735              3              1              6              4
+ENSMUSG00000033453              0              0              0              0
+ENSMUSG00000046798              1              1              1              0
+ENSMUSG00000034009              0              0              0              0
+ENSMUSG00000028780             11              0             25              1
+ENSMUSG00000053062              1              0              1              0
+ENSMUSG00000026786              0              0              0              0
+ENSMUSG00000037016              0              0              0              0
+                   1772067065_H06 1772071017_E02 1772067065_B07 1772067060_B09
+ENSMUSG00000029669              0              0              3              0
+ENSMUSG00000046982              2              2              2              1
+ENSMUSG00000039735              1              2              1              0
+ENSMUSG00000033453              0              0              0              0
+ENSMUSG00000046798              0              0              0              0
+ENSMUSG00000034009              0              1              0              0
+ENSMUSG00000028780             10              0              7              0
+ENSMUSG00000053062              0              1              0              0
+ENSMUSG00000026786              0              0              1              0
+ENSMUSG00000037016              0              0              0              1
+                   1772071014_E04 1772071015_D04
+ENSMUSG00000029669              0              0
+ENSMUSG00000046982              0              2
+ENSMUSG00000039735              5              2
+ENSMUSG00000033453              0              0
+ENSMUSG00000046798              2              3
+ENSMUSG00000034009              1              0
+ENSMUSG00000028780              8             28
+ENSMUSG00000053062              1              0
+ENSMUSG00000026786              0              0
+ENSMUSG00000037016              0              0</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>  [[ suppressing 10 column names '1772071015_C02', '1772071017_G12', '1772071017_A05' ... ]]</code></pre>
 </div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                                          
-ENSMUSG00000029669  . .  . 3  . . 3 . .  .
-ENSMUSG00000046982  3 1  . 2  2 2 2 1 .  2
-ENSMUSG00000039735  3 1  6 4  1 2 1 . 5  2
-ENSMUSG00000033453  . .  . .  . . . . .  .
-ENSMUSG00000046798  1 1  1 .  . . . . 2  3
-ENSMUSG00000034009  . .  . .  . 1 . . 1  .
-ENSMUSG00000028780 11 . 25 1 10 . 7 . 8 28
-ENSMUSG00000053062  1 .  1 .  . 1 . . 1  .
-ENSMUSG00000026786  . .  . .  . . 1 . .  .
-ENSMUSG00000037016  . .  . .  . . . 1 .  .</code></pre>
-</div>
-</div>
-<p>The full dimensions of the matrix are (rows, columns):</p>
+<p>The full dimensions of the count matrix are (rows, columns):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(<span class="fu">assay</span>(sce.zeisel, <span class="st">"counts"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(<span class="fu">assay</span>(sce.zeisel, <span class="st">"counts"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 18441  3005</code></pre>
 </div>
 </div>
 </section>
-<section id="row-names" class="level2">
-<h2 class="anchored" data-anchor-id="row-names">Row names</h2>
-<p>Gene identifiers.</p>
+<section id="gene-identifiers-and-metadata" class="level3">
+<h3 class="anchored" data-anchor-id="gene-identifiers-and-metadata">Gene identifiers and metadata</h3>
+<p>The row names identify the genes represented in the count matrix.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">rownames</span>(sce.zeisel))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">rownames</span>(sce.zeisel))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "ENSMUSG00000029669" "ENSMUSG00000046982" "ENSMUSG00000039735"
 [4] "ENSMUSG00000033453" "ENSMUSG00000046798" "ENSMUSG00000034009"</code></pre>
 </div>
 </div>
-</section>
-<section id="column-names" class="level2">
-<h2 class="anchored" data-anchor-id="column-names">Column names</h2>
-<p>Cell identifiers.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">colnames</span>(sce.zeisel))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "1772071015_C02" "1772071017_G12" "1772071017_A05" "1772071014_B06"
-[5] "1772067065_H06" "1772071017_E02"</code></pre>
-</div>
-</div>
-</section>
-<section id="gene-metadata" class="level2">
-<h2 class="anchored" data-anchor-id="gene-metadata">Gene metadata</h2>
+<p>Additional annotations associated with those genes are stored in the <code>rowData</code> component.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rowData</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -372,63 +425,74 @@ ENSMUSG00000065947        mito      mt-Nd4l</code></pre>
 </div>
 </div>
 </section>
-<section id="sample-metadata" class="level2">
-<h2 class="anchored" data-anchor-id="sample-metadata">Sample metadata</h2>
-<p>Single-cell data: one sample is one cell.</p>
+<section id="cell-identifiers-and-metadata" class="level3">
+<h3 class="anchored" data-anchor-id="cell-identifiers-and-metadata">Cell identifiers and metadata</h3>
+<p>The column names identify individual cells.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colData</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">colnames</span>(sce.zeisel))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>DataFrame with 3005 rows and 9 columns
+<pre><code>[1] "1772071015_C02" "1772071017_G12" "1772071017_A05" "1772071014_B06"
+[5] "1772067065_H06" "1772071017_E02"</code></pre>
+</div>
+</div>
+<p>Information describing those cells is stored in <code>colData</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colData</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>DataFrame with 3005 rows and 10 columns
                        tissue   group # total mRNA mol      well       sex
                   &lt;character&gt; &lt;numeric&gt;      &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;
-1772071015_C02       sscortex         1          21580        11         1
-1772071017_G12       sscortex         1          21748        95        -1
-1772071017_A05       sscortex         1          31642        33        -1
-1772071014_B06       sscortex         1          32916        42         1
-1772067065_H06       sscortex         1          21531        48         1
+1772071015_C02       sscortex         1           1221         3         3
+1772071017_G12       sscortex         1           1231        95         1
+1772071017_A05       sscortex         1           1652        27         1
+1772071014_B06       sscortex         1           1696        37         3
+1772067065_H06       sscortex         1           1219        43         3
 ...                       ...       ...            ...       ...       ...
-1772067059_B04 ca1hippocampus         9           4585        26        -1
-1772066097_D04 ca1hippocampus         9           2559        28        -1
-1772063068_D01       sscortex         9           4015         4         1
-1772066098_A12 ca1hippocampus         9           2896        89        -1
-1772058148_F03       sscortex         9           4460        22         1
-                     age  diameter       level1class level2class
-               &lt;numeric&gt; &lt;numeric&gt;       &lt;character&gt; &lt;character&gt;
-1772071015_C02        21      0.00      interneurons       Int10
-1772071017_G12        20      9.56      interneurons       Int10
-1772071017_A05        20     11.10      interneurons        Int6
-1772071014_B06        21     11.70      interneurons       Int10
-1772067065_H06        25     11.00      interneurons        Int9
-...                  ...       ...               ...         ...
-1772067059_B04        23      9.85 endothelial-mural       Peric
-1772066097_D04        26     11.00 endothelial-mural        Vsmc
-1772063068_D01        26      8.63 endothelial-mural        Vsmc
-1772066098_A12        26      9.23 endothelial-mural        Vsmc
-1772058148_F03        26     10.40 endothelial-mural        Vsmc</code></pre>
+1772067059_B04 ca1hippocampus         9           1997        19         1
+1772066097_D04 ca1hippocampus         9           1415        21         1
+1772063068_D01       sscortex         9           1876        34         3
+1772066098_A12 ca1hippocampus         9           1546        88         1
+1772058148_F03       sscortex         9           1970        15         3
+                     age  diameter        cell_id       level1class level2class
+               &lt;numeric&gt; &lt;numeric&gt;    &lt;character&gt;       &lt;character&gt; &lt;character&gt;
+1772071015_C02         2         1 1772071015_C02      interneurons       Int10
+1772071017_G12         1       353 1772071017_G12      interneurons       Int10
+1772071017_A05         1        13 1772071017_A05      interneurons        Int6
+1772071014_B06         2        19 1772071014_B06      interneurons       Int10
+1772067065_H06         6        12 1772067065_H06      interneurons        Int9
+...                  ...       ...            ...               ...         ...
+1772067059_B04         4       382 1772067059_B04 endothelial-mural       Peric
+1772066097_D04         7        12 1772066097_D04 endothelial-mural        Vsmc
+1772063068_D01         7       268 1772063068_D01 endothelial-mural        Vsmc
+1772066098_A12         7       324 1772066098_A12 endothelial-mural        Vsmc
+1772058148_F03         7         6 1772058148_F03 endothelial-mural        Vsmc</code></pre>
 </div>
 </div>
+<p>In single-cell experiments, each column typically represents an individual cell, although multiple cells may originate from the same biological sample.</p>
 </section>
-<section id="alternative-experiment-names" class="level2">
-<h2 class="anchored" data-anchor-id="alternative-experiment-names">Alternative experiment names</h2>
+<section id="alternative-experiments" class="level3">
+<h3 class="anchored" data-anchor-id="alternative-experiments">Alternative experiments</h3>
+<p>A <code>SingleCellExperiment</code> object can contain additional experiments associated with the same cells.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">altExpNames</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">altExpNames</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "repeat" "ERCC"  </code></pre>
+<pre><code>[1] "ERCC"   "repeat"</code></pre>
 </div>
 </div>
-</section>
-<section id="alternative-experiment-ercc" class="level2">
-<h2 class="anchored" data-anchor-id="alternative-experiment-ercc">Alternative Experiment: ERCC</h2>
+<section id="ercc-spike-ins" class="level4">
+<h4 class="anchored" data-anchor-id="ercc-spike-ins">ERCC spike-ins</h4>
+<p>This dataset includes an alternative experiment containing ERCC spike-in measurements.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sce.ercc <span class="ot">&lt;-</span> <span class="fu">altExp</span>(sce.zeisel, <span class="st">"ERCC"</span>)</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>sce.ercc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sce.ercc <span class="ot">&lt;-</span> <span class="fu">altExp</span>(sce.zeisel, <span class="st">"ERCC"</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>sce.ercc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>class: SingleCellExperiment 
 dim: 57 3005 
 metadata(0):
 assays(1): counts
 rownames(57): ERCC-00002 ERCC-00003 ... ERCC-00170 ERCC-00171
-rowData names(3): subgroup concentration molecules
+rowData names(6): subgroup concentration in Mix 1 (attomoles/ul) ...
+  log2(Mix 1/Mix 2) molecules
 colnames(3005): 1772071015_C02 1772071017_G12 ... 1772066098_A12
   1772058148_F03
 colData names(0):
@@ -437,40 +501,74 @@ mainExpName: NULL
 altExpNames(0):</code></pre>
 </div>
 </div>
-<section id="row-names-1" class="level3">
-<h3 class="anchored" data-anchor-id="row-names-1">Row names</h3>
-<p>Spike-in identifiers.</p>
+<p>The row names identify the spike-in features.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">rownames</span>(sce.ercc))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">rownames</span>(sce.ercc))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "ERCC-00002" "ERCC-00003" "ERCC-00004" "ERCC-00009" "ERCC-00019"
 [6] "ERCC-00022"</code></pre>
 </div>
 </div>
-</section>
-<section id="feature-metadata" class="level3">
-<h3 class="anchored" data-anchor-id="feature-metadata">Feature metadata</h3>
+<p>Additional information about these features is stored in rowData.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rowData</span>(sce.ercc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rowData</span>(sce.ercc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>DataFrame with 57 rows and 3 columns
-              subgroup concentration  molecules
-           &lt;character&gt;     &lt;numeric&gt;  &lt;numeric&gt;
-ERCC-00002           D    15000.0000 4064945.01
-ERCC-00003           D      937.5000  254059.06
-ERCC-00004           A     7500.0000 2032472.51
-ERCC-00009           B      937.5000  254059.06
-ERCC-00019           A       29.2969    7939.35
-...                ...           ...        ...
-ERCC-00162           C       58.5938   15878.69
-ERCC-00163           D       14.6484    3969.67
-ERCC-00165           D       58.5938   15878.69
-ERCC-00170           A       14.6484    3969.67
-ERCC-00171           B     3750.0000 1016236.25</code></pre>
+<pre><code>DataFrame with 57 rows and 6 columns
+              subgroup concentration in Mix 1 (attomoles/ul)
+           &lt;character&gt;                             &lt;numeric&gt;
+ERCC-00002           D                            15000.0000
+ERCC-00003           D                              937.5000
+ERCC-00004           A                             7500.0000
+ERCC-00009           B                              937.5000
+ERCC-00019           A                               29.2969
+...                ...                                   ...
+ERCC-00162           C                               58.5938
+ERCC-00163           D                               14.6484
+ERCC-00165           D                               58.5938
+ERCC-00170           A                               14.6484
+ERCC-00171           B                             3750.0000
+           concentration in Mix 2 (attomoles/ul) expected fold-change ratio
+                                       &lt;numeric&gt;                  &lt;numeric&gt;
+ERCC-00002                           30000.00000                        0.5
+ERCC-00003                            1875.00000                        0.5
+ERCC-00004                            1875.00000                        4.0
+ERCC-00009                             937.50000                        1.0
+ERCC-00019                               7.32422                        4.0
+...                                          ...                        ...
+ERCC-00162                              87.89062                       0.67
+ERCC-00163                              29.29688                       0.50
+ERCC-00165                             117.18750                       0.50
+ERCC-00170                               3.66211                       4.00
+ERCC-00171                            3750.00000                       1.00
+           log2(Mix 1/Mix 2)  molecules
+                   &lt;numeric&gt;  &lt;numeric&gt;
+ERCC-00002                -1 4064.94501
+ERCC-00003                -1  254.05906
+ERCC-00004                 2 2032.47251
+ERCC-00009                 0  254.05906
+ERCC-00019                 2    7.93935
+...                      ...        ...
+ERCC-00162             -0.58   15.87869
+ERCC-00163             -1.00    3.96967
+ERCC-00165             -1.00   15.87869
+ERCC-00170              2.00    3.96967
+ERCC-00171              0.00 1016.23625</code></pre>
 </div>
 </div>
+</section>
+<section id="object-metadata" class="level4">
+<h4 class="anchored" data-anchor-id="object-metadata">Object metadata</h4>
+<p>The <strong>metadata</strong> component of a <code>SingleCellExperiment</code> object is a simple <code>list</code> object that may contain any unstructured data that users or developers choose to store in there.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">metadata</span>(sce.zeisel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>list()</code></pre>
+</div>
+</div>
+<p>Nothing to see here.</p>
 
 
+</section>
 </section>
 </section>
 

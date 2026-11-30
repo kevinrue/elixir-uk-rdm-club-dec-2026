@@ -10,111 +10,186 @@ What metadata or provenance would you expect that isn’t there?
 
 ## Example dataset
 
-> "All scRNAseq datasets have the import scripts in the package source code, e.g., <https://github.com/LTLA/scRNAseq/blob/master/scripts/zeisel-brain-2015/2023-12-14.Rmd>"
+We continue with the **Zeisel et al., 2015** dataset introduced in the first breakout room.
 
-More (single-cell) datasets: <https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData>
+The dataset is available through the [scRNAseq](https://bioconductor.org/packages/scRNAseq/) package as a [SingleCellExperiment](https://bioconductor.org/packages/SingleCellExperiment/) object.
 
-## Load R packages
+The package also provides scripts documenting how datasets were imported and prepared for redistribution, in this case [scripts/zeisel-brain-2015/2023-12-14.Rmd](https://github.com/LTLA/scRNAseq/blob/master/scripts/zeisel-brain-2015/2023-12-14.Rmd).
+
+Adventurous souls may try to explore more (single-cell) datasets: <https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData>
+
+## Activity
+
+You are a researcher who has received a `SingleCellExperiment` object containing the **Zeisel et al., 2015** dataset.
+
+The data have already been downloaded and prepared for analysis using Bioconductor packages.
+You can inspect the expression matrix and associated metadata, but you did not perform the original experiment or the processing steps used to create this object.
+
+Before using the dataset in your own analysis, you want to establish where the data came from, how they were processed, and whether the information provided is sufficient to interpret and reuse them confidently.
+
+The precomputed results below show the structure and contents of the object, including its assays, gene annotations, cell metadata, and additional experimental information.
+
+You do not need to install R or download the dataset.
+Focus on what you can learn from the displayed results and the linked documentation.
+
+## User experience
+
+Consider what you would need to know before reusing a dataset that someone else has prepared and shared.
+
+**Metadata:**
+What information do you require to understand and interpret the dataset?
+Which details are available in the object, and which are missing or difficult to find?
+
+- Are the gene and cell identifiers sufficiently documented?
+- Can you understand the meaning of the metadata fields and their values?
+
+**Provenance:**
+Can you establish where the data originated and how they were transformed into the Bioconductor object?
+
+- Can you trace the processing steps between the original experimental data and the count matrix provided?
+- How far upstream should provenance be documented: published count matrices, processed sequencing files, or raw FASTQ files?
+
+**Documentation:**
+How easily can you find additional information about the dataset and its processing history?
+
+- Is the import script sufficient to understand how the Bioconductor object was created?
+- What information should be included directly in the object, and what could be provided through external documentation?
+
+**Interoperability:**
+How easily could you interpret and reuse this dataset outside its original Bioconductor context?
+
+- Are the metadata fields and their values sufficiently standardised?
+- What additional information would help another researcher or software tool interpret the dataset correctly?
+
+**Improvements:**
+What could Bioconductor do to make datasets easier to understand, verify, and reuse?
+
+- How much metadata and provenance should Bioconductor preserve when redistributing datasets?
+- When is it sufficient to link to metadata maintained elsewhere, and when should information be included directly?
+
+## Precomputed results 
+
+### Fetch data
+
+The [scRNAseq](https://bioconductor.org/packages/scRNAseq/) package provides convenient access to published single-cell RNA-sequencing datasets.
+
+The following code loads the package and retrieves the **Zeisel et al., 2015** dataset, preprocessed into a Bioconductor [SingleCellExperiment](https://bioconductor.org/packages/SingleCellExperiment/) object.
 
 ```{r}
 suppressPackageStartupMessages(library(scRNAseq))
-```
-
-## Fetch data
-
-```{r}
 sce.zeisel <- ZeiselBrainData(
   ensembl = TRUE, # use Ensembl identifiers rather than gene symbols (default: FALSE)
   location = TRUE, # include genomic coordinates (default: FALSE)
-  legacy = FALSE   # pull data from gypsum backend, not ExperimentHub
+  legacy = TRUE   # pull data from ExperimentHub backend, not gypsum
 )
 ```
 
-## Display the object
+**Note:** With `legacy = TRUE`, this example retrieves the dataset from the ExperimentHub backend rather than the newer gypsum infrastructure.
+This distinction is relevant when considering where and how data are stored.
+
+### Display the object
 
 ```{r}
 sce.zeisel
 ```
 
-This is a Bioconductor [SingleCellExperiment](https://bioconductor.org/packages/SingleCellExperiment/) object.
+The dataset is represented as a Bioconductor [SingleCellExperiment](https://bioconductor.org/packages/SingleCellExperiment/) object.
 
-## Assay names
+This data structure stores experimental measurements alongside annotations describing the measured features (genes) and observations (cells).
+
+A schematic of the `SingleCellExperiment` data structure is available at [Data Infrastructure](https://robertamezquita.github.io/orchestratingSingleCellAnalysis/data-infrastructure.html).
+
+### Assay names
+
+Assays contain the experimental measurements, typically represented as matrices with genes in rows and cells in columns.
+
+Naming assays is optional but recommended to remind users what data each assay contains (e.g. raw counts, normalised counts, scaled counts).
 
 ```{r}
 assayNames(sce.zeisel)
 ```
 
-## Assays
+All assays in a `SingleCellExperiment` object have the same dimensions.
 
-All the assays in a `SingleCellExperiment`object have the same dimensions (rows, columns).
+This object contains a single assay, named "counts".
 
-This object contains a single assay.
-
-We show the first 10 rows (genes) and first 10 columns (cells) to limit the output size.
+The following output shows the first 10 genes and first 10 cells (to avoid overflowing this notebook).
 
 ```{r}
 assay(sce.zeisel, "counts")[1:10, 1:10]
 ```
 
-The full dimensions of the matrix are (rows, columns):
+The full dimensions of the count matrix are (rows, columns):
 
 ```{r}
 dim(assay(sce.zeisel, "counts"))
 ```
 
-## Row names
+### Gene identifiers and metadata
 
-Gene identifiers.
+The row names identify the genes represented in the count matrix.
 
 ```{r}
 head(rownames(sce.zeisel))
 ```
 
-## Column names
-
-Cell identifiers.
-
-```{r}
-head(colnames(sce.zeisel))
-```
-
-## Gene metadata
+Additional annotations associated with those genes are stored in the `rowData` component.
 
 ```{r}
 rowData(sce.zeisel)
 ```
 
-## Sample metadata
+### Cell identifiers and metadata
 
-Single-cell data: one sample is one cell.
+The column names identify individual cells.
+
+```{r}
+head(colnames(sce.zeisel))
+```
+
+Information describing those cells is stored in `colData`.
 
 ```{r}
 colData(sce.zeisel)
 ```
 
-## Alternative experiment names
+In single-cell experiments, each column typically represents an individual cell, although multiple cells may originate from the same biological sample.
+
+### Alternative experiments
+
+A `SingleCellExperiment` object can contain additional experiments associated with the same cells.
 
 ```{r}
 altExpNames(sce.zeisel)
 ```
 
-## Alternative Experiment: ERCC
+#### ERCC spike-ins
+
+This dataset includes an alternative experiment containing ERCC spike-in measurements.
 
 ```{r}
 sce.ercc <- altExp(sce.zeisel, "ERCC")
 sce.ercc
 ```
 
-### Row names
-
-Spike-in identifiers.
+The row names identify the spike-in features.
 
 ```{r}
 head(rownames(sce.ercc))
 ```
 
-### Feature metadata
+Additional information about these features is stored in rowData.
 
 ```{r}
 rowData(sce.ercc)
 ```
+
+#### Object metadata
+
+The **metadata** component of a `SingleCellExperiment` object is a simple `list` object that may contain any unstructured data that users or developers choose to store in there.
+
+```{r}
+metadata(sce.zeisel)
+```
+
+Nothing to see here.

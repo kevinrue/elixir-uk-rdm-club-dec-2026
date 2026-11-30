@@ -16,7 +16,7 @@ Usage in OSCA book: <https://bioconductor.org/books/release/OSCA.workflows/zeise
 
 Published article: <https://doi.org/10.1126/science.aaa1934>
 
-More (single-cell) datasets: <https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData>
+Adventurous souls may try to explore more (single-cell) datasets: <https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData>
 
 ## Activity
 
