@@ -188,16 +188,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#example-dataset" id="toc-example-dataset" class="nav-link" data-scroll-target="#example-dataset">Example dataset</a></li>
   </ul></li>
-  <li><a href="#load-r-packages" id="toc-load-r-packages" class="nav-link" data-scroll-target="#load-r-packages">Load R packages</a></li>
-  <li><a href="#browsing-the-experimenthub" id="toc-browsing-the-experimenthub" class="nav-link" data-scroll-target="#browsing-the-experimenthub">Browsing the ExperimentHub</a>
-  <ul class="collapse">
-  <li><a href="#in-r" id="toc-in-r" class="nav-link" data-scroll-target="#in-r">In R</a></li>
-  <li><a href="#online" id="toc-online" class="nav-link" data-scroll-target="#online">Online</a></li>
-  <li><a href="#exported-to-a-csv-file" id="toc-exported-to-a-csv-file" class="nav-link" data-scroll-target="#exported-to-a-csv-file">Exported to a CSV file</a></li>
-  </ul></li>
   <li><a href="#activity" id="toc-activity" class="nav-link" data-scroll-target="#activity">Activity</a>
   <ul class="collapse">
   <li><a href="#user-experience" id="toc-user-experience" class="nav-link" data-scroll-target="#user-experience">User experience</a></li>
+  </ul></li>
+  <li><a href="#precomputed-results" id="toc-precomputed-results" class="nav-link" data-scroll-target="#precomputed-results">Precomputed results</a>
+  <ul class="collapse">
+  <li><a href="#browsing-the-experimenthub" id="toc-browsing-the-experimenthub" class="nav-link" data-scroll-target="#browsing-the-experimenthub">Browsing the ExperimentHub</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -237,20 +234,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>More (single-cell) datasets: <a href="https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData" class="uri">https://bioconductor.org/packages/release/BiocViews.html#___SingleCellData</a></p>
 </section>
 </section>
-<section id="load-r-packages" class="level2">
-<h2 class="anchored" data-anchor-id="load-r-packages">Load R packages</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(ExperimentHub))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="activity" class="level2">
+<h2 class="anchored" data-anchor-id="activity">Activity</h2>
+<p>You are a researcher who has been told that a dataset relevant to your work is available from Bioconductor.</p>
+<p>While reading the book <a href="https://bioconductor.org/books/release/OSCA.workflows/zeisel-mouse-brain-strt-seq.html"><em>Orchestrating Single-Cell Analysis with Bioconductor</em></a>, you discover a reference to the <strong>Zeisel et al., 2015</strong> dataset.</p>
+<p>The book provides a link to the <a href="https://doi.org/10.1126/science.aaa1934">original publication</a>, but you are unfamiliar with Bioconductor and have never used its data resources before.</p>
+<p>Can you find the dataset, understand what it contains, and work out how to access and reuse it?</p>
+<section id="user-experience" class="level3">
+<h3 class="anchored" data-anchor-id="user-experience">User experience</h3>
+<p>Consider your experience as a first-time visitor to Bioconductor.</p>
+<p><strong>Discoverability:</strong> How easily can you find the dataset? Where do you start looking: the Bioconductor website, a search engine, the original publication, or an AI chatbot?</p>
+<ul>
+<li>How long does it take you to find instructions for accessing the dataset?</li>
+</ul>
+<p><strong>Accessibility:</strong> Can you work out how to obtain the dataset without knowing R? How clear are the instructions, and what barriers might prevent someone from accessing it?</p>
+<ul>
+<li>Where are you struggling?</li>
+</ul>
+<p><strong>Information:</strong> How much can you learn about the dataset before downloading it? Can you establish what it contains, how it was processed, and whether it meets your needs?</p>
+<ul>
+<li>How much provenance information do you expect Bioconductor to include in its own metadata?</li>
+<li>How far back upstream should Bioconductor track provenance metadata? Published count matrices? FASTQ files?</li>
+<li>Do you see any gap when tracing data processing steps between the Bioconductor object given to you and the data produced by the experiment?</li>
+<li>What information do you require before using the dataset redistributed by Bioconductor?</li>
+</ul>
+<p><strong>Signposting:</strong> How effectively do the Bioconductor website, documentation, and external resources guide you towards the dataset and its associated information?</p>
+<ul>
+<li>When is it sufficient for Bioconductor to link out to metadata stored elsewhere/upstream?</li>
+</ul>
+<p><strong>Improvements:</strong> Where do you encounter difficulties or missing information? What could Bioconductor developers or the core team do to make its datasets easier to discover, access, and reuse?</p>
+<ul>
+<li>How many of the <a href="https://www.gofair.foundation/fair-principles">FAIR criteria</a> does it pass?</li>
+<li>What information is missing from the bioconductor website? what could/should the core team or developers do better?</li>
+</ul>
 </section>
-<section id="browsing-the-experimenthub" class="level2">
-<h2 class="anchored" data-anchor-id="browsing-the-experimenthub">Browsing the ExperimentHub</h2>
-<section id="in-r" class="level3">
-<h3 class="anchored" data-anchor-id="in-r">In R</h3>
+</section>
+<section id="precomputed-results" class="level2">
+<h2 class="anchored" data-anchor-id="precomputed-results">Precomputed results</h2>
+<section id="browsing-the-experimenthub" class="level3">
+<h3 class="anchored" data-anchor-id="browsing-the-experimenthub">Browsing the ExperimentHub</h3>
+<p>Bioconductor distributes a wide range of experimental datasets through its <a href="https://bioconductor.org/packages/release/bioc/html/ExperimentHub.html">ExperimentHub</a> infrastructure.</p>
+<section id="online" class="level4">
+<h4 class="anchored" data-anchor-id="online">Online</h4>
+<p>The <a href="https://bioconductor.org/packages/BiocHubsShiny/">BiocHubsShiny</a> package provides a browser-based interface for exploring ExperimentHub and AnnotationHub.</p>
+<p>Instances of that interface are hosted at:</p>
+<ul>
+<li><a href="https://shiny.sph.cuny.edu/app/BiocHubsShiny/" class="uri">https://shiny.sph.cuny.edu/app/BiocHubsShiny/</a> (The City University of New York)</li>
+<li><a href="https://link-ny-biochubsshiny.share.connect.posit.cloud" class="uri">https://link-ny-biochubsshiny.share.connect.posit.cloud</a> (Posit Connect Cloud)</li>
+</ul>
+</section>
+<section id="in-r" class="level4">
+<h4 class="anchored" data-anchor-id="in-r">In R</h4>
+<p>For those with a live R session and the ability to install R package during the workshop, the following code will load and query the Bioconductor ExperimentHub for available datasets.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>hub <span class="ot">&lt;-</span> <span class="fu">ExperimentHub</span>()</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>hub</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(ExperimentHub))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>hub <span class="ot">&lt;-</span> <span class="fu">ExperimentHub</span>()</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>hub</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>ExperimentHub with 9157 records
 # snapshotDate(): 2026-04-21
@@ -276,48 +316,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   EH10435 | vanPuyvelde_2022_LFQ_DIA_DIANN_report.tsv                          </code></pre>
 </div>
 </div>
+<p>The ExperimentHub can be searched and filtered for specific metadata, e.g.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">query</span>(hub, <span class="st">"Zeisel"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ExperimentHub with 11 records
+# snapshotDate(): 2026-04-21
+# $dataprovider: GEO, Sten Linnarsson, linnarssonlab.org
+# $species: Mus musculus
+# $rdataclass: list, data.frame, DataFrame, DFrame, matrix, dgCMatrix, Singl...
+# additional mcols(): taxonomyid, genome, description,
+#   coordinate_1_based, maintainer, rdatadateadded, preparerclass, tags,
+#   rdatapath, sourceurl, sourcetype 
+# retrieve records with, e.g., 'object[["EH1586"]]' 
+
+           title                            
+  EH1586 | de_table_Zeisel2015_cortex       
+  EH1587 | de_table_Zeisel2015_hc           
+  EH2580 | Zeisel brain counts              
+  EH2581 | Zeisel brain rowData             
+  EH2582 | Zeisel brain colData             
+  ...      ...                              
+  EH4707 | Zeisel nervous system rowData    
+  EH4708 | Zeisel nervous system colData    
+  EH4709 | Zeisel nervous system colPairs   
+  EH4710 | Zeisel nervous system reducedDims
+  EH6747 | zeisel                           </code></pre>
+</div>
+</div>
 </section>
-<section id="online" class="level3">
-<h3 class="anchored" data-anchor-id="online">Online</h3>
-<p>Package: <a href="https://bioconductor.org/packages/BiocHubsShiny/" class="uri">https://bioconductor.org/packages/BiocHubsShiny/</a></p>
-<p>Primary Shiny app: <a href="https://shiny.sph.cuny.edu/app/BiocHubsShiny/" class="uri">https://shiny.sph.cuny.edu/app/BiocHubsShiny/</a></p>
-<p>Alternative Posit Connect Cloud instance: <a href="https://link-ny-biochubsshiny.share.connect.posit.cloud" class="uri">https://link-ny-biochubsshiny.share.connect.posit.cloud</a></p>
-</section>
-<section id="exported-to-a-csv-file" class="level3">
-<h3 class="anchored" data-anchor-id="exported-to-a-csv-file">Exported to a CSV file</h3>
+<section id="exported-to-a-csv-file" class="level4">
+<h4 class="anchored" data-anchor-id="exported-to-a-csv-file">Exported to a CSV file</h4>
 <p>Bioconductor only provides a SQLite file that contains metadata about the datasets available.</p>
 <p>Users are expected to interact with it via R functions provided by the <em>ExperimentHub</em> package.</p>
 <p>The code below exports that table of metadata to a CSV file that you can download and browse in Excel.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(S4Vectors<span class="sc">::</span><span class="fu">mcols</span>(hub))</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="st">"01-data"</span>))</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="st">"01-data"</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(metadata, <span class="st">"01-data/ExperimentHub_metadata.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(S4Vectors<span class="sc">::</span><span class="fu">mcols</span>(hub))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.exists</span>(<span class="st">"01-data"</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dir.create</span>(<span class="st">"01-data"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(metadata, <span class="st">"01-data/ExperimentHub_metadata.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Download the output CSV file <a href="01-data/ExperimentHub_metadata.csv">here</a></p>
-</section>
-</section>
-<section id="activity" class="level2">
-<h2 class="anchored" data-anchor-id="activity">Activity</h2>
-<p>Reading <a href="https://bioconductor.org/books/release/OSCA.workflows/zeisel-mouse-brain-strt-seq.html">this chapter</a> of the book “Orchestrating Single-Cell Analysis with Bioconductor”, you see that the “Zeisel, 2015” dataset is available from Bioconductor.</p>
-<p>The book chapter includes a citation leading to the original article <a href="https://doi.org/10.1126/science.aaa1934" class="uri">https://doi.org/10.1126/science.aaa1934</a>.</p>
-<section id="user-experience" class="level3">
-<h3 class="anchored" data-anchor-id="user-experience">User experience</h3>
-<p>What information do you require before using the dataset redistributed by Bioconductor?</p>
-<p>How much provenance information do you expect Bioconductor to include in its own metadata?</p>
-<p>When is it sufficient for Bioconductor to link out to metadata stored elsewhere/upstream?</p>
-<p>How far back upstream should Bioconductor track provenance metadata? Published count matrices? FASTQ files?</p>
-<p>Do you see any gap when tracing data processing steps between the Bioconductor object given to you and the data produced by the experiment?</p>
-<p>Where do you look for information? Bioconductor website? Google? Favourite AI chatbot?</p>
-<p>How much information (that you care about) can you find out about the dataset without having to install and use R?</p>
-<p>How long does it take you to find instructions for accessing the dataset?</p>
-<p>How many of the <a href="https://www.gofair.foundation/fair-principles">FAIR criteria</a> does it pass?</p>
-<p>Where are you struggling?</p>
-<p>What information is missing from the bioconductor website? what could/should the core team or developers do better?</p>
 
 
+</section>
 </section>
 </section>
 
